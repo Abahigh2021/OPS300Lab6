@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ops300web
+  labels:
+    app: ops300web
+    course: OPS300
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ops300web
+  template:
+    metadata:
+      labels:
+        app: ops300web
+        course: OPS300
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: ops300web
+      containers:
+        - name: web
+          image: registry.assign.aba-hadi.300.ops:5000/ops300web:v1
+          ports:
+            - containerPort: 80
